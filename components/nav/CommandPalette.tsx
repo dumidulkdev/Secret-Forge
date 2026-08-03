@@ -39,7 +39,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         setSel((s) => Math.max(0, s - 1))
       } else if (e.key === 'Enter' && results[sel]) {
         e.preventDefault()
-        router.push(`/${results[sel].slug}`)
+        router.push(`/${results[sel].slug}/`)
         onClose()
       }
     }
@@ -101,7 +101,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                   type="button"
                   onMouseEnter={() => setSel(i)}
                   onClick={() => {
-                    router.push(`/${g.slug}`)
+                    router.push(`/${g.slug}/`)
                     onClose()
                   }}
                   className={`relative flex w-full flex-col items-start gap-0.5 px-4 py-2.5 text-left transition-colors sm:flex-row sm:items-baseline sm:gap-3 ${

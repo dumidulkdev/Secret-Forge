@@ -73,8 +73,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div className="ml-auto flex shrink-0 items-center gap-1">
             {/* Page links live in the drawer below lg. */}
             <span className="hidden lg:flex lg:items-center lg:gap-1">
-              <NavLink href="/bundle">.env bundle</NavLink>
-              <NavLink href="/security">Security</NavLink>
+              <NavLink href="/bundle/">.env bundle</NavLink>
+              <NavLink href="/security/">Security</NavLink>
             </span>
 
             <button

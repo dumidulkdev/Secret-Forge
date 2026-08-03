@@ -67,7 +67,7 @@ export function Sidebar({
                   return (
                     <li key={g.slug}>
                       <Link
-                        href={`/${g.slug}`}
+                        href={`/${g.slug}/`}
                         onClick={onNavigate}
                         className={`relative block py-2 pr-3 pl-6 text-xs transition-colors lg:py-1.5 ${
                           active ? 'bg-raised text-text' : 'text-dim hover:bg-raised/50 hover:text-text'
@@ -91,8 +91,8 @@ export function Sidebar({
               <span className="h-px flex-1 bg-line" />
             </div>
             {[
-              { href: '/bundle', label: '.env bundle' },
-              { href: '/security', label: 'Security model' },
+              { href: '/bundle/', label: '.env bundle' },
+              { href: '/security/', label: 'Security model' },
             ].map((p) => (
               <Link
                 key={p.href}
