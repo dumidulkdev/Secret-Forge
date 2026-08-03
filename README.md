@@ -1,6 +1,8 @@
 # Secret Forge
 
-A client-side generator for passwords, cryptographic keypairs, framework secrets, and identifiers. 
+A client-side generator for passwords, cryptographic keypairs, framework secrets, and identifiers.
+
+**[Live →](http://shcj0xtnd5iyydehweeev85h.64.120.94.187.sslip.io)**
 
 Most online password generators are either opaque about their randomness, track analytics, or generate generic strings that don't match the specific requirements of modern frameworks. Secret Forge is designed to be a verifiable, zero-dependency alternative.
 
@@ -54,9 +56,7 @@ export NEXT_PUBLIC_SITE_URL=https://your-domain.com
 npm run build
 ```
 
-This command populates the `out/` directory. Serve this directory using Nginx, Caddy, or any static site host (e.g., Coolify Static Site). 
-
-Because `trailingSlash: true` is configured, ensure your web server resolves directories to their inner `index.html` (e.g., `try_files $uri $uri/index.html =404;` in Nginx).
+This command populates the `out/` directory. Serve this directory using Nginx, Caddy, or any static site host (e.g., Coolify Static Site).
 
 ## License
 
