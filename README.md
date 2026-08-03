@@ -1,5 +1,7 @@
 # Secret Forge
 
+![Secret Forge screenshot](screenshots/image.png)
+
 A client-side generator for passwords, cryptographic keypairs, framework secrets, and identifiers.
 
 **[Live →](http://shcj0xtnd5iyydehweeev85h.64.120.94.187.sslip.io)**
