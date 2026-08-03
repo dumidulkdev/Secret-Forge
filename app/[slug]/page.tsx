@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import { GENERATORS, getGenerator, byCategory, CATEGORIES } from '@/lib/generators'
 import { GeneratorPanel } from '@/components/GeneratorPanel'
 import { JsonLd, generatorMetadata, appLd, breadcrumbLd, faqLd, seoTitle } from '@/lib/seo'
@@ -39,9 +38,9 @@ export default async function GeneratorPage({ params }: { params: Promise<{ slug
 
       <div>
         <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2">
-          <Link href="/" className="lbl-faint transition-colors hover:text-accent">
+          <a href="/" className="lbl-faint transition-colors hover:text-accent">
             All
-          </Link>
+          </a>
           <span className="text-faint">/</span>
           <span className="lbl-faint">{cat?.label}</span>
         </nav>
@@ -61,12 +60,12 @@ export default async function GeneratorPage({ params }: { params: Promise<{ slug
           <ul className="flex flex-wrap gap-2">
             {siblings.map((s) => (
               <li key={s.slug}>
-                <Link
-                  href={`/${s.slug}`}
+                <a
+                  href={`/${s.slug}.html`}
                   className="block border border-line px-3 py-1.5 text-2xs text-dim transition-colors hover:border-line-hot hover:bg-raised hover:text-text"
                 >
                   {s.name}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

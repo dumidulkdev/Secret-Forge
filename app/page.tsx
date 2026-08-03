@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { CATEGORIES, byCategory, GENERATOR_COUNT, GENERATORS } from '@/lib/generators'
 import { Panel, CornerTicks } from '@/components/panel/Panel'
 import { JsonLd, itemListLd, seoTitle } from '@/lib/seo'
@@ -27,17 +26,17 @@ export default function Home() {
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-2">
-          <Link
-            href="/password"
+          <a
+            href="/password.html"
             className="border border-accent bg-accent/10 px-4 py-2 transition-colors hover:bg-accent/20"
           >
             <span className="lbl" style={{ color: 'var(--color-accent)' }}>
               Generate a password
             </span>
-          </Link>
-          <Link href="/bundle" className="border border-line px-4 py-2 transition-colors hover:border-line-hot hover:bg-raised">
+          </a>
+          <a href="/bundle.html" className="border border-line px-4 py-2 transition-colors hover:border-line-hot hover:bg-raised">
             <span className="lbl">Build a .env bundle</span>
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -56,7 +55,7 @@ export default function Home() {
             <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
               {items.map((g) => (
                 <li key={g.slug} className="bg-panel">
-                  <Link href={`/${g.slug}`} className="group block h-full p-4 transition-colors hover:bg-raised">
+                  <a href={`/${g.slug}.html`} className="group block h-full p-4 transition-colors hover:bg-raised">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="text-xs font-medium text-text">{g.name}</span>
                       <span className="text-2xs text-faint transition-colors group-hover:text-accent">→</span>
@@ -69,7 +68,7 @@ export default function Home() {
                         {g.envKey}
                       </span>
                     )}
-                  </Link>
+                  </a>
                 </li>
               ))}
               {items.length % 2 === 1 && <li className="hidden bg-panel sm:block" aria-hidden />}

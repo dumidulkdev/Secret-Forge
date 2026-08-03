@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Toaster } from 'react-hot-toast'
 import { Sidebar } from '@/components/nav/Sidebar'
@@ -60,7 +59,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <MenuIcon open={navOpen} />
           </button>
 
-          <Link href="/" className="group flex min-w-0 shrink items-baseline gap-2.5">
+          <a href="/" className="group flex min-w-0 shrink items-baseline gap-2.5">
             {/* whitespace-nowrap is what stops "SECRET / FORGE" wrapping. */}
             <span className="truncate text-xs font-semibold tracking-[0.08em] whitespace-nowrap text-text uppercase">
               Secret Forge
@@ -68,13 +67,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <span className="lbl-faint hidden whitespace-nowrap transition-colors group-hover:text-dim md:inline">
               {GENERATOR_COUNT} generators
             </span>
-          </Link>
+          </a>
 
           <div className="ml-auto flex shrink-0 items-center gap-1">
             {/* Page links live in the drawer below lg. */}
             <span className="hidden lg:flex lg:items-center lg:gap-1">
-              <NavLink href="/bundle">.env bundle</NavLink>
-              <NavLink href="/security">Security</NavLink>
+              <NavLink href="/bundle.html">.env bundle</NavLink>
+              <NavLink href="/security.html">Security</NavLink>
             </span>
 
             <button
@@ -134,9 +133,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
 function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="lbl px-2.5 py-1.5 whitespace-nowrap transition-colors hover:text-accent">
+    <a href={href} className="lbl px-2.5 py-1.5 whitespace-nowrap transition-colors hover:text-accent">
       {children}
-    </Link>
+    </a>
   )
 }
 

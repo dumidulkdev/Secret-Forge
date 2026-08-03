@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { CATEGORIES, byCategory } from '@/lib/generators'
@@ -8,7 +7,6 @@ import { CATEGORIES, byCategory } from '@/lib/generators'
 export function Sidebar({
   onOpenPalette,
   onNavigate,
-  /** Mobile drawer shows the header's page links, which are hidden there. */
   showPageLinks = false,
 }: {
   onOpenPalette: () => void
@@ -30,7 +28,6 @@ export function Sidebar({
           className="group flex w-full items-center justify-between gap-2 border border-line bg-raised px-3 py-2 text-left transition-colors hover:border-line-hot"
         >
           <span className="text-2xs text-faint transition-colors group-hover:text-dim">Search generators…</span>
-          {/* Keycap is meaningless on touch. */}
           <span className="num hidden border border-line-hot px-1 text-[10px] leading-[1.4] text-faint lg:inline">⌘K</span>
         </button>
       </div>
@@ -66,8 +63,8 @@ export function Sidebar({
                   const active = isActive(`/${g.slug}`)
                   return (
                     <li key={g.slug}>
-                      <Link
-                        href={`/${g.slug}`}
+                      <a
+                        href={`/${g.slug}.html`}
                         onClick={onNavigate}
                         className={`relative block py-2 pr-3 pl-6 text-xs transition-colors lg:py-1.5 ${
                           active ? 'bg-raised text-text' : 'text-dim hover:bg-raised/50 hover:text-text'
@@ -75,7 +72,7 @@ export function Sidebar({
                       >
                         {active && <span className="absolute top-0 bottom-0 left-0 w-0.5 bg-accent" />}
                         {g.name}
-                      </Link>
+                      </a>
                     </li>
                   )
                 })}
@@ -91,10 +88,10 @@ export function Sidebar({
               <span className="h-px flex-1 bg-line" />
             </div>
             {[
-              { href: '/bundle', label: '.env bundle' },
-              { href: '/security', label: 'Security model' },
+              { href: '/bundle.html', label: '.env bundle' },
+              { href: '/security.html', label: 'Security model' },
             ].map((p) => (
-              <Link
+              <a
                 key={p.href}
                 href={p.href}
                 onClick={onNavigate}
@@ -104,7 +101,7 @@ export function Sidebar({
               >
                 {isActive(p.href) && <span className="absolute top-0 bottom-0 left-0 w-0.5 bg-accent" />}
                 {p.label}
-              </Link>
+              </a>
             ))}
           </div>
         )}
